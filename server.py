@@ -2,7 +2,7 @@
 Letter Writer — AI-powered cover letter generation service.
 
 Standalone FastAPI server. Receives a combined text string (user data + job info),
-uses NVIDIA AI (MiniMax M3) to generate a professional cover letter, converts it to a
+uses NVIDIA AI (DeepSeek V4 Flash — QUALITY tier) to generate a professional cover letter, converts it to a
 clean minimal PDF, and returns the PDF binary.
 
 Port: 5012 (configurable via PORT env var)
@@ -38,7 +38,7 @@ load_dotenv()
 PORT = int(os.getenv("PORT", "5012"))
 NVIDIA_API_KEY = os.getenv("NVIDIA_API_KEY", "")
 NVIDIA_API_URL = os.getenv("NVIDIA_API_URL", "https://integrate.api.nvidia.com/v1/chat/completions")
-NVIDIA_MODEL = os.getenv("NVIDIA_MODEL", "minimaxai/minimax-m3")
+NVIDIA_MODEL = os.getenv("NVIDIA_MODEL_QUALITY", "deepseek-ai/deepseek-v4-flash")
 
 # -- Logging --
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
